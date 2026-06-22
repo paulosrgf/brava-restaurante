@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+@theme {
+  --animate-scroll: scroll 2s infinite;
+}
+
+@keyframes scroll {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(6px);
+    opacity: 0.3;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Classes utilitárias de transição para o efeito de revelação (Reveal Effect) */
+.reveal-item {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+body {
+  background-color: #09090b; /* zinc-950 */
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
